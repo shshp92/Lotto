@@ -1,0 +1,561 @@
+/* ==========================================================================
+   로또 (Lotto) 럭키 드로우 - Cute & Clean Design System
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nunito:wght@700;800;900&display=swap');
+
+:root {
+  /* Cute Pastel Palette */
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+  --bg-color: #f7f9fc;
+  --card-bg: #ffffff;
+  --primary: #ff6b81;
+  --primary-hover: #ff4757;
+  --primary-light: #fff0f3;
+  --secondary: #48dbfb;
+  --accent: #feca57;
+  --text-main: #2f3542;
+  --text-muted: #747d8c;
+  --border-color: #f1f2f6;
+
+  /* Lotto Ball Standard Colors */
+  --ball-yellow: linear-gradient(135deg, #ffd32a, #ff9f1a);
+  --ball-blue: linear-gradient(135deg, #4bcffa, #0fbcf9);
+  --ball-red: linear-gradient(135deg, #ff5e57, #ff3f34);
+  --ball-purple: linear-gradient(135deg, #d2dae2, #808e9b);
+  --ball-green: linear-gradient(135deg, #05c46b, #0be881);
+
+  /* Shadows & Radius */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 50px;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 15px 35px rgba(255, 107, 129, 0.2);
+  --shadow-ball: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Gowun Dodum', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.app-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 2.5rem;
+  color: #ff4757;
+  text-shadow: 2px 2px 0px #ffffff, 4px 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* Container & Layout */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+@media (max-width: 820px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card Wrapper */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid #ffffff;
+  position: relative;
+}
+
+.card-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.35rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Glass Machine Drum Area */
+.machine-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.machine-outer {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 5px auto 20px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(240,248,255,0.5) 60%, rgba(210,230,255,0.3) 100%);
+  box-shadow: 
+    inset -10px -10px 25px rgba(0,0,0,0.06),
+    inset 10px 10px 20px rgba(255,255,255,1),
+    0 15px 35px rgba(0, 0, 0, 0.08);
+  border: 5px solid rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+.machine-outer::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 25px;
+  width: 70px;
+  height: 35px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  pointer-events: none;
+  filter: blur(2px);
+  z-index: 2;
+}
+
+#machineCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Result Display Slots */
+.result-section {
+  width: 100%;
+  background: #f8faff;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1.5px dashed #dcdde1;
+  text-align: center;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.balls-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  flex-wrap: wrap;
+}
+
+.plus-sign {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  margin: 0 4px;
+}
+
+/* Winning Rank Box & Badges */
+.win-rank-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #e1e2e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: popIn 0.4s ease forwards;
+}
+
+.rank-badge {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.25rem;
+  padding: 5px 18px;
+  border-radius: 20px;
+  color: white;
+}
+
+.rank-badge.rank-1 { background: linear-gradient(135deg, #ff4757, #ff6b81); box-shadow: 0 4px 12px rgba(255,71,87,0.4); }
+.rank-badge.rank-2 { background: linear-gradient(135deg, #ff9f43, #feca57); box-shadow: 0 4px 12px rgba(255,159,67,0.4); }
+.rank-badge.rank-3 { background: linear-gradient(135deg, #54a0ff, #2e86de); box-shadow: 0 4px 12px rgba(84,160,255,0.4); }
+.rank-badge.rank-4 { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+.rank-badge.rank-5 { background: linear-gradient(135deg, #8395a7, #576574); }
+.rank-badge.rank-lose { background: #c8d6e5; color: #576574; }
+
+.match-details {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Lotto Ball Element */
+.lotto-ball {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  box-shadow: var(--shadow-ball);
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.lotto-ball::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  width: 12px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.lotto-ball.yellow { background: var(--ball-yellow); }
+.lotto-ball.blue   { background: var(--ball-blue); }
+.lotto-ball.red    { background: var(--ball-red); }
+.lotto-ball.purple { background: var(--ball-purple); }
+.lotto-ball.green  { background: var(--ball-green); }
+
+.lotto-ball.bonus-ball {
+  border: 2.5px solid #ff4757;
+  animation: pulseBonus 1.5s infinite alternate;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pulseBonus {
+  from { box-shadow: 0 0 5px rgba(255,71,87,0.4); }
+  to { box-shadow: 0 0 15px rgba(255,71,87,0.9); }
+}
+
+/* Interactive Board (1~45 Number Picker) */
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.grid-num {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: #f1f2f6;
+  color: var(--text-main);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.grid-num:hover {
+  background: #e4e7eb;
+  transform: translateY(-2px);
+}
+
+.grid-num.selected {
+  background: #ff4757;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(255, 71, 87, 0.35);
+  transform: scale(1.08);
+}
+
+.grid-num.selected.yellow { background: #ffa801; }
+.grid-num.selected.blue   { background: #0fbcf9; }
+.grid-num.selected.red    { background: #ff4757; }
+.grid-num.selected.purple { background: #808e9b; }
+.grid-num.selected.green  { background: #0be881; }
+
+/* Control Button Groups */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 1rem;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  flex: 1 1 auto;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  color: white;
+  font-size: 1.1rem;
+  padding: 14px 24px;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff4757, #ff2e44);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #f1f2f6;
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background: #e4e7eb;
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #feca57, #ff9f43);
+  color: white;
+}
+
+.btn-accent:hover {
+  box-shadow: 0 8px 20px rgba(254, 202, 87, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Badge & Mode Tag */
+.badge {
+  font-family: 'Gowun Dodum', sans-serif;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: #ff4757;
+  font-weight: bold;
+}
+
+/* Saved Tickets Section */
+.saved-section {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.tickets-list::-webkit-scrollbar {
+  width: 6px;
+}
+.tickets-list::-webkit-scrollbar-thumb {
+  background: #dcdde1;
+  border-radius: 10px;
+}
+
+.ticket-item {
+  background: #fdfdfd;
+  border: 1.5px dashed #e1e2e6;
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  transition: all 0.2s ease;
+}
+
+.ticket-item:hover {
+  border-color: #ff4757;
+  background: #fffafa;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 90px;
+}
+
+.ticket-type {
+  font-family: 'Jua', sans-serif;
+  font-size: 0.95rem;
+  color: #ff4757;
+}
+
+.ticket-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ticket-balls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ticket-balls .lotto-ball {
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f2f6;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-icon:hover {
+  background: #ff4757;
+  color: white;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Sound Switch Toggle */
+.sound-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-muted);
+}
+
+.sound-toggle input {
+  accent-color: #ff4757;
+  cursor: pointer;
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(50px);
+  background: #2f3542;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.toast-msg.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Canvas Confetti */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
